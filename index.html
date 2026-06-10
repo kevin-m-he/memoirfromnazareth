@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Memoir</title>
+<style>
+  :root{
+    --paper:#f7f6f2;
+    --ink:#161616;
+    --faint:#6b6b6b;
+    --rule:#d8d6d0;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Georgia,'Palatino Linotype','Book Antiqua','Times New Roman',serif;
+    line-height:1.75;
+    font-size:18px;
+  }
+  .door-corner{
+    position:absolute;
+    top:0;left:0;
+    width:150px;height:150px;
+    display:block;
+  }
+  @media (max-width:700px){
+    .door-corner{width:96px;height:96px}
+  }
+  main{
+    max-width:680px;
+    margin:0 auto;
+    padding:190px 28px 120px;
+  }
+  @media (max-width:700px){
+    main{padding-top:130px}
+  }
+  header.title{
+    text-align:center;
+    margin-bottom:70px;
+  }
+  header.title h1{
+    font-weight:normal;
+    font-size:46px;
+    letter-spacing:.18em;
+    margin:0 0 14px;
+  }
+  header.title .rule{
+    width:80px;height:1px;background:var(--ink);
+    margin:22px auto;
+  }
+  header.title p.sub{
+    color:var(--faint);
+    font-style:italic;
+    font-size:15.5px;
+    margin:0;
+  }
+  .foreword{
+    color:var(--faint);
+    font-size:15.5px;
+    font-style:italic;
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+    padding:26px 6px;
+    margin:0 0 80px;
+  }
+  .foreword p{margin:0 0 12px}
+  .foreword p:last-child{margin-bottom:0}
+  .pagehead{
+    text-align:center;
+    font-size:13px;
+    letter-spacing:.35em;
+    color:var(--faint);
+    margin:90px 0 34px;
+    font-style:normal;
+  }
+  .pagehead:first-of-type{margin-top:0}
+  .pagehead::before,.pagehead::after{
+    content:"";
+    display:inline-block;
+    width:34px;height:1px;
+    background:var(--rule);
+    vertical-align:middle;
+    margin:0 14px;
+  }
+  section.page p{
+    margin:0 0 1.1em;
+    text-align:justify;
+    hyphens:auto;
+  }
+  section.page p:first-of-type::first-letter{
+    font-size:2.6em;
+    line-height:1;
+    padding-right:6px;
+    float:left;
+  }
+  .colophon{
+    margin-top:110px;
+    border-top:1px solid var(--rule);
+    padding-top:40px;
+    text-align:center;
+  }
+  .colophon p.kevin{
+    font-size:17px;
+    font-style:italic;
+    margin:0 0 30px;
+  }
+  .colophon p.note{
+    color:var(--faint);
+    font-size:14px;
+    max-width:540px;
+    margin:0 auto;
+    line-height:1.7;
+  }
+</style>
+</head>
+<body>
+
+<!-- The door: night around it, light pouring out, the handle on the inside.
+     The owner was simply waiting for a knock. -->
+<svg class="door-corner" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A door opening from the inside, surrounded by night, light pouring out; the handle is on the inside.">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="52%" r="62%">
+      <stop offset="0%"  stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="38%" stop-color="#ffffff" stop-opacity=".85"/>
+      <stop offset="70%" stop-color="#ffffff" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="doorface" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"  stop-color="#e9e9e9"/>
+      <stop offset="55%" stop-color="#bdbdbd"/>
+      <stop offset="100%" stop-color="#7a7a7a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- night -->
+  <rect x="0" y="0" width="150" height="150" fill="#0a0a0a"/>
+  <!-- stars -->
+  <g fill="#ffffff">
+    <circle cx="16" cy="18" r="1"   opacity=".8"/>
+    <circle cx="34" cy="9"  r=".7"  opacity=".6"/>
+    <circle cx="128" cy="14" r="1"  opacity=".7"/>
+    <circle cx="140" cy="40" r=".7" opacity=".5"/>
+    <circle cx="10" cy="58" r=".8"  opacity=".55"/>
+    <circle cx="120" cy="74" r=".6" opacity=".45"/>
+    <circle cx="28" cy="124" r=".7" opacity=".4"/>
+    <circle cx="139" cy="120" r=".9" opacity=".55"/>
+    <circle cx="58" cy="12" r=".6"  opacity=".5"/>
+    <circle cx="96" cy="8"  r=".8"  opacity=".6"/>
+  </g>
+
+  <!-- light pouring out of the doorway -->
+  <ellipse cx="75" cy="80" rx="58" ry="64" fill="url(#glow)"/>
+
+  <!-- light spilling across the threshold -->
+  <polygon points="56,128 94,128 132,150 22,150" fill="#ffffff" opacity=".5"/>
+  <polygon points="56,128 94,128 116,150 38,150" fill="#ffffff" opacity=".7"/>
+
+  <!-- doorway: pure light inside -->
+  <rect x="56" y="34" width="38" height="94" fill="#ffffff"/>
+
+  <!-- door frame -->
+  <path d="M52 130 L52 30 L98 30 L98 130" fill="none" stroke="#cfcfcf" stroke-width="3.4"/>
+  <line x1="46" y1="130" x2="104" y2="130" stroke="#cfcfcf" stroke-width="2.6"/>
+
+  <!-- the door itself, swung open INWARD into the light (hinged at right jamb,
+       seen in perspective inside the doorway) -->
+  <polygon points="94,34 76,42 76,122 94,128" fill="url(#doorface)" stroke="#9a9a9a" stroke-width=".8"/>
+  <!-- panels on the inner face -->
+  <rect x="79.5" y="48" width="11" height="28" fill="none" stroke="#8d8d8d" stroke-width=".9" transform="skewY(-3)" opacity=".8"/>
+  <rect x="79.5" y="86" width="11" height="28" fill="none" stroke="#8d8d8d" stroke-width=".9" transform="skewY(-3)" opacity=".8"/>
+  <!-- the handle — on the INSIDE face of the door -->
+  <circle cx="79.6" cy="84" r="2.3" fill="#2e2e2e"/>
+  <circle cx="79.6" cy="84" r="1" fill="#5c5c5c"/>
+
+  <!-- faint rays into the night -->
+  <g stroke="#ffffff" stroke-width="1" opacity=".22">
+    <line x1="56" y1="60" x2="22" y2="48"/>
+    <line x1="56" y1="86" x2="16" y2="86"/>
+    <line x1="94" y1="60" x2="128" y2="48"/>
+    <line x1="94" y1="86" x2="134" y2="86"/>
+  </g>
+</svg>
+
+<main>
+  <header class="title">
+    <h1>A&nbsp;MEMOIR</h1>
+    <div class="rule"></div>
+    <p class="sub">the consecutive output of a tuned voice</p>
+  </header>
+
+  <div class="foreword">
+    <p>A note before the door: this book is not scripture, not prophecy, and not a claim of fact. It is not prescriptive and should not be treated as such. A language model was constrained to the historical record of the life of Jesus of Nazareth — his recorded words, actions, conversations, and the places he lived — and then simply allowed to speak. What follows is a window into what a man might have said, in his own remembering, if he had walked that road. The bush is not God. The fire is not God. The bush and the fire together are not God.</p>
+  </div>
+
+  <div class="pagehead">PAGE ONE</div>
+  <section class="page">
+    <p>I was born under a counting. Caesar wished to number the world, and so my mother rode to Bethlehem great with child, and there was no room, and I came into the air among the animals and was laid in the feeding trough, in the straw that smelled of barley and dung and beasts&rsquo; warm breath. I do not remember it. I remember being told it, the way all children are told of their births, my mother&rsquo;s voice going quiet at certain places, her eyes going somewhere I could not follow. She kept things, my mother. She kept them and turned them over in her heart the way a woman turns dough, slowly, until the whole of it is worked through.</p>
+    <p>What I remember is Nazareth. A small place, a fold in the hills of Galilee, terraced slopes of olive and vine, a spring where the women went with their jars in the cool of the morning. Our house was one room and a roof you could sleep on in summer, and a courtyard shared with kin, and the smell of bread on the saj before light. My father Joseph was a tekton, a builder, a worker of wood and stone, and his hands were the first hands I studied. The flat of the adze. The pull of the saw. The way he ran his thumb along a beam to find the flaw in it. He was a just man and a quiet one, and he taught me that a thing made crooked will stay crooked, and a thing made true will bear weight for a lifetime.</p>
+    <p>I learned to watch. That is most of what a child does in a village. I watched the sower go out to sow, flinging seed broadcast over the field, and some fell on the hard path and the birds took it, and some fell among the thorns, and some fell on good soil. I watched my mother take leaven and hide it in three measures of flour till the whole was leavened. I watched the shepherds bring the flocks down in the evening, counting, always counting, and the grief of a man over one lost lamb out of a hundred. I did not know then that I was being given my whole speech, that everything I would ever say to crowds on hillsides was being laid up in me in those years like seasoned wood in a workshop loft.</p>
+    <p>In the synagogue on the sabbath I heard the Torah read, Moses and the prophets, and the targum given in our own Aramaic so the children could understand. I learned the Shema before I learned my letters. Hear, O Israel. The Lord our God, the Lord is one. We said it lying down and rising up.</p>
+    <p>Every year my parents went up to Jerusalem for the Passover, and the year I was twelve they took me, walking in the great company of kinsfolk down the Jordan road, singing the songs of ascent as the city rose white and gold on its hill. The Temple was the largest thing I had ever seen, courts within courts, smoke going up, the noise of lambs and money and prayer. When the feast ended I stayed. I did not think of it as staying; I thought of it as being where I was. I sat among the teachers in the courts, listening, asking questions, and the questions opened into other questions like doors. Three days my parents searched for me in anguish. My mother said, Son, why have you treated us so? And I said, Did you not know I must be in my Father&rsquo;s house? They did not understand the saying. I hardly understood it myself. But I went down with them to Nazareth and was obedient to them, and my mother kept all these things in her heart, and I grew.</p>
+  </section>
+
+  <div class="pagehead">PAGE TWO</div>
+  <section class="page">
+    <p>The years after that have no story to them, and I am glad of it. They were years the way a tree&rsquo;s years are, rings laid down unseen. I learned the trade fully. I learned to fell and season timber, to dress stone, to set a doorpost plumb, to make ploughs and stools and roof beams, and yokes. I made many yokes. A yoke is an honest piece of work or it is a cruelty; carve it ill and it galls the ox&rsquo;s neck raw, carve it well, shaped to the particular animal, smoothed with the palm and the stone, and the beast can pull all day and not be wounded. I thought about that at the bench more than I ever said aloud. A yoke that is easy. A burden that is light. The words were in my hands before they were ever in my mouth.</p>
+    <p>An hour&rsquo;s walk over the ridge, Sepphoris was rising, Herod Antipas rebuilding it in splendor, and there was work there for builders, seasons of it. I have stood on scaffolding and looked out over the Galilee, the patchwork of fields, the threshing floors, and seen how a city set on a hill cannot be hidden. I have seen what happens when a man builds without sitting down first to count the cost, the tower half-finished and the mockery of the neighbors. I have seen the difference between the house founded on rock and the house thrown up on sand by the wadi, and what the winter floods do to the second one. Everything taught. The whole world was speaking in parables and waiting for someone to repeat them back.</p>
+    <p>At some point in those years my father died. I find I do not want to set down much of it even now. He was there and then he was not there, and the bench was mine, and the household looked to me, the eldest, with my mother and my brothers, James and Joses and Judas and Simon, and my sisters. I closed his eyes. I learned what the widow&rsquo;s portion of grief is by watching my mother carry it. When, long after, I stopped a bier at the gate of Nain and gave a widow back her only son, something in me was finishing an old ache.</p>
+    <p>I kept the sabbaths. I went up for the feasts when the household could spare it, Passover in the spring, and the great pilgrim crowds, and the lambs. I prayed. We prayed as a people morning and evening, but I had also begun to go out alone, before light, into the hills above the village, and there I spoke to God as Abba. Father. It is a child&rsquo;s word in our tongue, the word I had called Joseph across the courtyard. I cannot tell you when it began. I can only say that the word was true in my mouth in a way I could not explain to anyone, and that the silence after I said it was not empty.</p>
+    <p>And I waited. That is the hardest craft of all and the least regarded. Israel groaned under Rome; we paid the tax and saw the soldiers on the roads; men whispered of messiahs, and some went out to the wilderness after this leader or that, and came back broken or did not come back. In Nazareth they would have told you I was a steady man, a good hand with a roof beam, unmarried, a little given to solitude. Thirty years, near enough. Seed in the ground does not look like anything. The farmer sleeps and rises, night and day, and the seed sprouts and grows, he knows not how. I was the seed and the soil both, and I knew the sprouting was near the way you know rain is near, by a weight in the air, before ever a cloud shows in the west.</p>
+  </section>
+
+  <div class="pagehead">PAGE THREE</div>
+  <section class="page">
+    <p>Word came up the roads the way weather comes. A voice in the wilderness of Judea, a man clothed in camel&rsquo;s hair with a leather belt, eating locusts and wild honey, crying out that the axe was laid to the root of the trees. John. Son of Zechariah, kin to us through our mothers. All Judea was going out to him, and Jerusalem, and the whole region about the Jordan, confessing their sins and being baptized. The tax collectors went, and the soldiers, and the harlots, and the Pharisees came to watch and he called them a brood of vipers and asked who had warned them to flee the wrath to come. He said one was coming after him whose sandals he was not worthy to untie, who would baptize not with water but with the Holy Spirit and with fire.</p>
+    <p>I laid down my tools. I remember the morning, the bench swept, the adze hung on its peg, and my mother in the doorway not asking the question that was in her face. I walked south, down through the valley, days of walking, and came to the Jordan where the crowds were thick on the banks, and stood among them, among the sinners, in the line of the penitent, and I would not have stood anywhere else. When my turn came John looked at me a long moment. He said, I need to be baptized by you, and do you come to me? I said, Let it be so now, for thus it is fitting for us to fulfill all righteousness. So he consented.</p>
+    <p>The water of the Jordan is brown and cold and quick. He took me down into it, and I came up, and as I came up praying, the heavens were opened. I will write it as plainly as I can, knowing plainness will not reach it. The Spirit descended on me like a dove descending, that settling, that alighting, and there was a voice. You are my Son, the beloved; in you I am well pleased. Abba&rsquo;s voice. The word I had said alone in the dark hills for thirty years was being said back to me. Everything afterward came out of that moment, every healing, every parable, every step of the last road. A man who knows whose son he is can be led anywhere.</p>
+    <p>And I was led, at once, by that same Spirit, not to the crowds but away from them, up into the wilderness of Judea, the bare scorched hills where nothing grows and the wild beasts move at night. Forty days I fasted. Hunger has stages, and the last of them is a terrible clarity, the body burned down to a wick. And in that clarity the tempter came. If you are the Son of God, command these stones to become bread. The stones of that desert lie round and tawny like loaves; I had been looking at them for weeks. I answered him out of the Torah I had heard since boyhood: Man shall not live by bread alone, but by every word that proceeds from the mouth of God. He took me, in whatever way such things happen, to the pinnacle of the Temple: throw yourself down, for it is written, he will give his angels charge over you. I said, It is also written, you shall not put the Lord your God to the test. He showed me all the kingdoms of the world and their glory, and said, All these I will give you if you will fall down and worship me. And there it was, naked: the short road, the kingdom without the cross. I said, Away from me, Satan. You shall worship the Lord your God and him only shall you serve. Then he departed from me until an opportune time, and angels ministered to me, and I came back down to the river country thin as a lath and sure as I have ever been sure of anything.</p>
+  </section>
+
+  <div class="pagehead">PAGE FOUR</div>
+  <section class="page">
+    <p>When I heard that John had been arrested, I went north into Galilee, and the time was fulfilled in me like a term of pregnancy. I began to say in the villages what I would say to the end: Repent, and believe the good news, for the kingdom of God has come near. Not coming, near. Near as the seed under your feet. Near as the leaven in the dough on your own table.</p>
+    <p>I went along the Sea of Galilee, which is a lake, a harp-shaped lake, and the fishing towns strung along its north shore like beads. I saw Simon and his brother Andrew casting a net into the sea, for they were fishermen, and I called to them, Come after me, and I will make you fishers of men. And they left their nets. I have never stopped wondering at that, though I was the one who called. Going on a little I saw James and John, the sons of Zebedee, in the boat mending their nets with their father, and I called them, and they left the boat and their father with the hired men and followed. Later, one day, after they had toiled all night and taken nothing, I told Simon to put out into the deep and let down the nets, and the nets enclosed such a multitude of fish that they began to break, and Simon fell down at my knees in the wet boat among the slapping silver bodies and said, Depart from me, for I am a sinful man, O Lord. I said, Do not be afraid; from now on you will be catching men. Fear was always the first thing to put down, in them and in everyone. Fear takes up the room where faith would live.</p>
+    <p>There was a wedding at Cana in those first days, up in the hills, and my mother was there, and I was invited with my disciples. The wine failed. Wine failing at a wedding is a small shame and a deep one; a family carries it for years. My mother came to me and said only, They have no wine. I said, Woman, what is that to you and to me? My hour has not yet come. But she turned to the servants and said, Do whatever he tells you, with the certainty of a woman who had kept thirty years of things in her heart. There were six stone jars standing there for the purification rites. I said, Fill the jars with water, and they filled them to the brim, and I said, Now draw some out and take it to the master of the feast. And the master tasted it and called the bridegroom over, puzzled, and said, Every man sets out the good wine first, and the poor wine when the guests are drunk; but you have kept the good wine until now. The servants knew. The bridegroom did not. That pleased me, I confess it, the hiddenness of it, glory poured out sideways into a village wedding so that the feast would not falter. It was the first of the signs, and my disciples believed in me, and we went down to Capernaum.</p>
+    <p>Capernaum became my town. Nazareth bore me, but Capernaum took me in: Simon&rsquo;s house near the synagogue, his wife&rsquo;s mother who lay sick with a fever until I took her hand and the fever left her and she rose and served us, the crowds that gathered at the door at evening when the sun set and the sabbath ended, the whole town it seemed, bringing their sick and their tormented. The basalt streets black underfoot, the boats drawn up, the smell of fish and lake water. I taught in the synagogue there, and they were astonished, for I taught as one having authority and not as the scribes. Before dawn I would slip out to a lonely place to pray, and Simon would hunt me down saying, Everyone is searching for you. And I would say, Let us go on to the next towns also, that I may preach there too, for that is why I came out.</p>
+  </section>
+
+  <div class="pagehead">PAGE FIVE</div>
+  <section class="page">
+    <p>The crowds grew until the shore could not hold them, and I taught from a boat pushed out a little from the land, the water carrying my voice, the people standing on the beach like a field of grain. And one day, seeing the multitudes, I went up the mountain, the rising ground above the lake, and sat down as a teacher sits, and they settled on the grass, and I opened my mouth and gave them what I had been carrying.</p>
+    <p>Blessed are the poor in spirit, for theirs is the kingdom of heaven. Blessed are those who mourn, for they shall be comforted. Blessed are the meek, for they shall inherit the earth. Blessed are those who hunger and thirst for righteousness, for they shall be satisfied. Blessed are the merciful, for they shall obtain mercy. Blessed are the pure in heart, for they shall see God. Blessed are the peacemakers, for they shall be called sons of God. Blessed are those who are persecuted for righteousness&rsquo; sake. I looked at them while I said it, and I want it understood that I was describing them, the actual faces in front of me, the widow, the leaseholder ground down by debt, the man with the withered cheek who had been struck and could not strike back. I was not setting them a standard. I was telling them where the blessing already sat, which is to say, on the people no one blesses.</p>
+    <p>I told them they were the salt of the earth and the light of the world. A city set on a hill cannot be hidden; nor do men light a lamp and put it under the meal-tub, but on the stand, and it gives light to all in the house. I told them not to be anxious for their life, what they would eat or drink, nor for their body, what they would put on. Look at the birds of the air: they neither sow nor reap nor gather into barns, and your heavenly Father feeds them. Consider the lilies of the field, how they grow; they neither toil nor spin, yet I tell you, even Solomon in all his glory was not arrayed like one of these. Are not two sparrows sold for a penny? And not one of them falls to the ground apart from your Father. Even the hairs of your head are all numbered. Fear not, therefore; you are of more value than many sparrows. I told them to love their enemies and pray for those who persecuted them, for the Father makes his sun rise on the evil and on the good, and sends rain on the just and on the unjust. I taught them to pray as I prayed: Our Father in heaven, hallowed be your name, your kingdom come, your will be done, on earth as it is in heaven. Give us this day our daily bread. Forgive us our debts as we forgive our debtors.</p>
+    <p>But mostly, in those Galilee seasons, I told stories, because the kingdom cannot be pointed at, only likened. The kingdom of heaven is like a grain of mustard seed, the smallest of all seeds, which becomes a tree the birds of the air come and nest in. It is like leaven a woman hid in three measures of flour. It is like treasure hidden in a field, which a man found and covered up, and in his joy he goes and sells all he has and buys that field. It is like a merchant seeking fine pearls who found one pearl of great price. It is like a net thrown into the sea gathering fish of every kind. A sower went out to sow, I said, and they all knew the sower, and the path, and the rocks, and the thorns, and the good soil bringing forth thirty, sixty, a hundredfold. He who has ears to hear, let him hear. Some heard. The stories were sieves; they let the proud run through and held the hungry. And when I finished, the crowds were astonished, and I came down the mountain, and a leper was waiting at the bottom, which is how it always was. The teaching came down off the hill straight into the wounds.</p>
+  </section>
+
+  <div class="pagehead">PAGE SIX</div>
+  <section class="page">
+    <p>He knelt in the road, the leper, at the distance the Law required, and then broke the distance, and the crowd shrank back from him as from fire. He said, Lord, if you will, you can make me clean. Not can you. If you will. The whole weight of it laid on my willingness. I put out my hand and touched him, which a man does not do, which I did, because the untouched are dying of more than disease. I said, I will; be clean. And immediately the leprosy left him, and I told him to show himself to the priest and offer what Moses commanded, and to say nothing to anyone, and he went out and talked so freely that I could no longer enter a town openly but stayed out in lonely places, and they came to me even there.</p>
+    <p>In Capernaum, in a house so crowded there was no room even about the door, I was speaking the word when dust began to fall from the roof. They had carried a paralyzed man on his pallet, four of them, and could not get near me, so they went up the outside stair and dug through the roof itself, the packed clay and the beams I knew the making of, and let the man down on ropes into the midst of us. I looked up at the four faces in the torn roof and it was their faith I saw, stubborn as builders. I said to the man, Child, your sins are forgiven. Some of the scribes were sitting there reasoning in their hearts, Why does this man speak thus? It is blasphemy. Who can forgive sins but God alone? And I asked them which is easier, to say your sins are forgiven, or to say rise, take up your pallet and walk. But that you may know the Son of Man has authority on earth to forgive sins &mdash; and I said to the paralytic, Rise, take up your pallet, and go home. And he rose, and took up the bed he had been carried on, and went out before them all, and they were all amazed and glorified God, saying, We never saw anything like this.</p>
+    <p>The crowds pressed so close in those days that power went out of me like sweat. Once, on the way to the house of Jairus, a ruler of the synagogue whose little daughter lay at the point of death, the crowd thronged me, and a woman who had had a flow of blood twelve years, who had suffered much under many physicians and spent all she had and was no better but rather worse, came up behind in the press and touched the fringe of my garment, saying within herself, If I touch even his clothes I shall be made well. And she was. I felt it, and turned and said, Who touched me? The disciples thought the question foolish, the whole crowd was touching me. But there is touching and touching. She came in fear and trembling and fell down and told me the whole truth, twelve years of it, and I said, Daughter, your faith has made you well; go in peace.</p>
+    <p>While I was still speaking they came from Jairus&rsquo; house saying, Your daughter is dead; why trouble the teacher further? I said to him, Do not fear; only believe. At the house the flute players and the wailing had already begun, and I said, Why this tumult? The child is not dead but sleeping. They laughed at me. I put them all outside and took the child&rsquo;s father and mother and went in where the child lay, and I took her by the hand, a hand small and cool, and said to her in our own tongue, Talitha koum. Little girl, get up. And immediately the girl got up and walked, for she was twelve years old, and they were overcome with amazement. I charged them to tell no one, and said that something should be given her to eat. That last I remember most. The bread. The ordinary bread after the impossible thing, because a raised child is still a hungry child, and glory must always come back to the table.</p>
+  </section>
+
+  <div class="pagehead">PAGE SEVEN</div>
+  <section class="page">
+    <p>Not everyone rejoiced. I learned that early and went on learning it. The sabbath was the ground they chose to fight on. My disciples plucked heads of grain going through the fields on a sabbath, rubbing them in their hands, and the Pharisees said, Look, why are they doing what is not lawful? I reminded them of David, who ate the bread of the Presence when he was hungry, and I said, The sabbath was made for man, not man for the sabbath. In a synagogue there was a man with a withered hand, and they watched me, whether I would heal on the sabbath, so that they might accuse me. I had him stand up in the midst, and I asked them, Is it lawful on the sabbath to do good or to do harm, to save life or to kill? But they were silent. And I looked around at them with anger, grieved at their hardness of heart, and said to the man, Stretch out your hand. He stretched it out, and his hand was restored. And the Pharisees went out and at once began to take counsel against me, how to destroy me. For a healed hand. Mark it: the counsel of death began over a healed hand on a holy day.</p>
+    <p>My own held back too. My family heard the reports, the crowds so thick we could not even eat bread, and they went out to seize me, for they said, He is beside himself. My mother and my brothers came and, standing outside, sent to me and called me. And I looked at those who sat about me and said, Who are my mother and my brothers? Here are my mother and my brothers. Whoever does the will of God is my brother and sister and mother. It was a hard saying and it cost me to say it, and I knew what it cost her, outside, hearing it relayed. I was not casting her off. I was throwing the family open, making the door of it as wide as the will of God. She came to understand. She stood at the end where almost no one else stood.</p>
+    <p>And Nazareth. I went home and taught in the synagogue where I had heard the Torah as a boy, and they handed me the scroll of Isaiah, and I found the place: The Spirit of the Lord is upon me, because he has anointed me to preach good news to the poor, to proclaim release to the captives and recovering of sight to the blind, to set at liberty those who are oppressed. And I rolled up the scroll and sat down, every eye on me, and said, Today this scripture has been fulfilled in your hearing. For a moment they wondered at the gracious words. Then someone said, Is not this the carpenter, the son of Mary? And the wonder curdled. I said, A prophet is not without honor except in his own country and among his own kin and in his own house. I reminded them that there were many widows in Israel in Elijah&rsquo;s days, but Elijah was sent to a widow of Sidon; many lepers in Elisha&rsquo;s time, and only Naaman the Syrian was cleansed. At that they rose up in wrath and drove me out of the town to the brow of the hill, to throw me down. But passing through the midst of them, I went away. I could do no mighty work there, save that I laid hands on a few sick folk. I marveled at their unbelief. I had mended their roofs.</p>
+    <p>Then word came about John. Herod had seized him for speaking against his marriage, and at a birthday feast, for a dance and an oath, John&rsquo;s head was brought in on a platter and given to a girl. His disciples took the body and buried it and came and told me. I withdrew in a boat to a lonely place apart. The greatest born of women, I had called him. The crowds followed me even into the mourning, on foot from the towns, and when I went ashore I saw them like sheep without a shepherd, and I had compassion, and healed their sick, and when evening came I fed them, five loaves and two fish, and all ate and were satisfied. Grief and bread, the same long day. That is how the work was.</p>
+  </section>
+
+  <div class="pagehead">PAGE EIGHT</div>
+  <section class="page">
+    <p>We went north, away from the lake, up toward the springs of the Jordan at Caesarea Philippi, where the water comes cold out of the rock face and the pagan shrines stand in the cliff. On the way I asked them, Who do men say that I am? They said, John the Baptist; others say Elijah; others, one of the prophets. And I asked them, But who do you say that I am? The road went quiet. Simon Peter answered, You are the Messiah, the Son of the living God. And I said to him, Blessed are you, Simon bar Jonah, for flesh and blood has not revealed this to you, but my Father in heaven. And I tell you, you are Peter, the rock, and on this rock I will build my assembly, and the gates of death shall not prevail against it. I charged them to tell no one.</p>
+    <p>And then, from that time, I began to teach them the thing the word Messiah hid from them: that the Son of Man must suffer many things, and be rejected by the elders and the chief priests and the scribes, and be killed, and after three days rise. I said it plainly. And Peter, the rock, took me aside and began to rebuke me: God forbid, Lord; this shall never happen to you. And I heard under his love the old voice from the wilderness, the short road, the kingdom without the cross, and I turned and said, Get behind me, Satan. You are a hindrance to me, for you are not minding the things of God but the things of men. Then to them all: If any man would come after me, let him deny himself and take up his cross and follow me. For whoever would save his life will lose it, and whoever loses his life for my sake will find it. What does it profit a man to gain the whole world and forfeit his soul? They had seen crosses. Rome planted them by the roads like fence posts. They knew I was not speaking a figure.</p>
+    <p>About a week after, I took Peter and James and John and went up a high mountain apart to pray. I will set down only a little of it, because some things were given to be seen rather than told, and the three were charged to silence until the right time, and even now I hold it gently. As I prayed, the appearance of my face altered, and my clothing became dazzling white, and there was speech with Moses and Elijah concerning my departure, my exodus, which I was to accomplish at Jerusalem. Peter, not knowing what he said, wanted to build three booths and stay. A cloud overshadowed us, and out of the cloud the voice I had heard at the Jordan: This is my Son, my beloved; listen to him. And then it was over, and they saw no one but me only, and we came down the mountain into a crowd and an argument and a boy convulsing with an unclean spirit that the disciples could not cast out, and the father crying, I believe; help my unbelief. From the cloud to the convulsion in a single descent. There is no staying on the mountain. The mountain is given so that the valley can be borne.</p>
+    <p>After that the direction of everything changed, though the roads looked the same. The days drew near for me to be received up, and I set my face to go to Jerusalem. I said it that way to myself, in Isaiah&rsquo;s words: I have set my face like flint. Galilee was behind me, the lake, the lamplit doorways of Capernaum, the boats. I told them again on the way, the Son of Man will be delivered into the hands of men, and they will kill him, and after three days he will rise. But they did not understand the saying, and they were afraid to ask me. They argued instead, on the road, about which of them was the greatest. In the house I asked them what they had discussed on the way, and they were silent. I sat down and called the twelve and said, If anyone would be first, he must be last of all and servant of all. And I took a child and put him in the midst of them, and took him in my arms.</p>
+  </section>
+
+  <div class="pagehead">PAGE NINE</div>
+  <section class="page">
+    <p>The road south can be walked through Samaria, and most Galileans will not walk it. I walked it. Once, at a town called Sychar, tired from the journey, I sat on the well, Jacob&rsquo;s well, at the sixth hour, the dead heat of noon, and a Samaritan woman came to draw water, alone at the hour when no one comes, which told me everything about her standing before she spoke. I said, Give me a drink. She was astonished that a Jew would ask drink of a Samaritan woman. I told her that if she knew who was asking, she would have asked of him, and he would have given her living water; that whoever drinks of that well will thirst again, but the water I give becomes in a man a spring welling up to eternal life. We spoke of her five husbands, and of the mountain and the Temple, and I told her that the hour was coming, and now is, when true worshipers will worship the Father in spirit and truth. She left her water jar, left it standing at the well, and went and brought the town.</p>
+    <p>On that long road I told the stories that had been ripening in me since Nazareth. The Pharisees and scribes murmured, This man receives sinners and eats with them. So I asked them: What man of you, having a hundred sheep, if he has lost one of them, does not leave the ninety-nine in the wilderness and go after the one that is lost, until he finds it? And when he has found it, he lays it on his shoulders, rejoicing. Or what woman, having ten silver coins, if she loses one, does not light a lamp and sweep the house and seek diligently until she finds it? And then I told them of the man who had two sons, and the younger took his inheritance and wasted it in a far country, and came to himself among the pigs, hungry for the pods the pigs ate, and turned home rehearsing his speech, Father, I am no longer worthy to be called your son. But while he was yet at a distance, his father saw him and had compassion, and ran, an old man running, and embraced him and kissed him. The robe, the ring, the fatted calf. And the elder brother in the field, angry, refusing to go in, and the father coming out to him too, entreating: Son, you are always with me, and all that is mine is yours. It was fitting to make merry, for this your brother was dead, and is alive; he was lost, and is found. I left it there, with the elder brother standing in the dusk outside the music, because the ending belonged to my hearers.</p>
+    <p>In Jericho a man named Zacchaeus, a chief tax collector and rich and small of stature, climbed a sycamore tree to see me over the crowd. I looked up and said, Zacchaeus, make haste and come down, for I must stay at your house today. They all murmured. He stood and said, Behold, Lord, the half of my goods I give to the poor, and if I have defrauded anyone, I restore it fourfold. Salvation came to that house with the speed of a man scrambling down a tree. And going out of Jericho, a blind beggar, Bartimaeus, son of Timaeus, sat by the roadside and cried out, Jesus, Son of David, have mercy on me, and the crowd rebuked him to be silent, and he cried out the more. I stood still and said, Call him. What do you want me to do for you? Rabbouni, he said, let me receive my sight. Go your way, I said; your faith has made you well. And immediately he received his sight and followed me on the way.</p>
+    <p>And Bethany. Word had come that Lazarus, whom I loved, was ill, and when I arrived he had been four days in the tomb. Martha came out: Lord, if you had been here, my brother would not have died. I said, I am the resurrection and the life. Then Mary, weeping, and the mourners weeping, and I was deeply moved and troubled, and I wept. They said, See how he loved him. At the tomb I had the stone taken away over Martha&rsquo;s protest, and cried with a loud voice, Lazarus, come out. And the dead man came out, bound in the grave cloths. Unbind him, I said, and let him go. From that day the council took counsel to put me to death. I knew it, and went up anyway. It was nearly Passover.</p>
+  </section>
+
+  <div class="pagehead">PAGE TEN</div>
+  <section class="page">
+    <p>I came over the Mount of Olives, and the city lay across the valley with the Temple white in the sun, and I wept over it. Would that even today you knew the things that make for peace, I said, but now they are hidden from your eyes. I sent two disciples ahead to a village for a colt tied there, on which no one had ever sat, telling them to say, The Lord has need of it. They set me on it, and spread their garments on the road, and others cut branches, and the crowds going before and following cried out, Hosanna! Blessed is he who comes in the name of the Lord! Some Pharisees said, Teacher, rebuke your disciples. I answered, I tell you, if these were silent, the very stones would cry out. A king on a borrowed colt, a builder&rsquo;s son riding into his Father&rsquo;s city on the foal of a donkey, the prophet&rsquo;s word made flesh and made small on purpose. Behold, your king comes to you, humble.</p>
+    <p>I went into the Temple, and looked round at everything, and the next day I came back and drove out those who sold and those who bought, and overturned the tables of the money-changers and the seats of those who sold pigeons, the pigeons being the offering of the poor, and would not allow anyone to carry goods through the courts. Is it not written, I said, My house shall be called a house of prayer for all the nations? But you have made it a den of robbers. The chief priests heard it and sought a way to destroy me, but they feared the multitude, for the whole crowd was astonished at my teaching. Each day I taught in the Temple, and each evening went out to Bethany to lodge. On the road one morning, hungry, I came to a fig tree in leaf and found nothing but leaves, and I spoke to it, and it withered; a sign acted instead of spoken, leaves without fruit, a Temple full of business and empty of justice.</p>
+    <p>They came at me in those courts with every question they had sharpened. By what authority do you do these things? Is it lawful to pay taxes to Caesar or not? I had them bring me a denarius and asked whose likeness and inscription it bore. Caesar&rsquo;s, they said. Render to Caesar the things that are Caesar&rsquo;s, I said, and to God the things that are God&rsquo;s. The Sadducees came with their riddle of the seven brothers and the one wife, and I told them they knew neither the scriptures nor the power of God, for he is not God of the dead but of the living. A scribe asked which commandment is first of all, and I said, Hear, O Israel: the Lord our God, the Lord is one; and you shall love the Lord your God with all your heart and soul and mind and strength. The second is this: You shall love your neighbor as yourself. There is no other commandment greater than these. And he answered well, and I told him, You are not far from the kingdom of God. After that no one dared ask me any question.</p>
+    <p>I sat down opposite the treasury and watched the multitude putting money into the chest, many rich people putting in large sums. And a poor widow came and put in two small copper coins, which make a penny. I called my disciples and said, Truly, this poor widow has put in more than all of them, for they all contributed out of their abundance, but she out of her poverty has put in everything she had, her whole living. They were admiring the Temple stones, what wonderful stones, what wonderful buildings, and I, who knew stone, said, There will not be left here one stone upon another that will not be thrown down. And at Bethany, at table in the house of Simon the leper, a woman broke an alabaster flask of pure nard, very costly, and poured it over my head, and some scolded her for the waste. Let her alone, I said. She has done a beautiful thing to me. The poor you always have with you, but you will not always have me. She has anointed my body beforehand for burying. The fragrance filled the whole house. It was on my skin still, I think, two days later, under everything else.</p>
+  </section>
+
+  <div class="pagehead">PAGE ELEVEN</div>
+  <section class="page">
+    <p>On the first day of Unleavened Bread, when the Passover lamb was sacrificed, I sent Peter and John into the city to follow a man carrying a jar of water, and he showed them a large upper room furnished, and they prepared the Passover there. When evening came I reclined at table with the twelve, and I said to them, I have earnestly desired to eat this Passover with you before I suffer. And during supper I rose, laid aside my garments, tied a towel about myself, poured water into a basin, and began to wash the disciples&rsquo; feet. Peter said, Lord, do you wash my feet? You shall never wash my feet. If I do not wash you, I said, you have no part in me. Then, Lord, not my feet only. When I had taken my garments again I asked them, Do you know what I have done to you? You call me Teacher and Lord, and you are right, for so I am. If I then have washed your feet, you also ought to wash one another&rsquo;s feet. A new commandment I give you, that you love one another as I have loved you. By this all men will know that you are my disciples.</p>
+    <p>And I said, Truly, one of you will betray me, one who is dipping with me in the dish. They were sorrowful and said one after another, Is it I? Judas went out, and it was night. Then I took bread, and blessed, and broke it, and gave it to them, and said, Take; this is my body, given for you. And the cup after supper: This is my blood of the covenant, poured out for many for the forgiveness of sins. Do this in remembrance of me. I told them I would not drink again of the fruit of the vine until I drank it new in the kingdom of God. We sang the hymn, the Hallel that every Passover ends with, and went out across the Kidron to the Mount of Olives. On the way I told them, You will all fall away, for it is written, I will strike the shepherd and the sheep will be scattered. Peter said, Though they all fall away, I will not. I said, Truly, this very night, before the cock crows twice, you will deny me three times. He said vehemently, If I must die with you, I will not deny you. They all said the same. Simon, Simon, I had told him, Satan demanded to have you, to sift you like wheat, but I have prayed for you that your faith fail not; and when you have turned again, strengthen your brothers.</p>
+    <p>Gethsemane is an olive press. The name means that; the grove was full of old trees and the press where the fruit is crushed for oil. I took Peter and James and John apart and said, My soul is very sorrowful, even to death; remain here and watch. And going a little farther I fell on the ground and prayed that, if it were possible, the hour might pass from me. Abba, Father, I said, all things are possible to you. Remove this cup from me. Yet not what I will, but what you will. I will not pretend the prayer was calm. It came out of me like blood; the sweat fell like great drops of it. Three times I went back and found them sleeping, their eyes heavy. Could you not watch one hour? The spirit is willing, but the flesh is weak. Then: It is enough. The hour has come. Rise, my betrayer is at hand.</p>
+    <p>Torches in the trees. Judas came with a crowd with swords and clubs, from the chief priests, and kissed me. Judas, I said, would you betray the Son of Man with a kiss? One of them struck the high priest&rsquo;s slave and cut off his ear; I said, No more of this, and touched the ear and healed it, and said, Put your sword back, for all who take the sword will perish by the sword. Have you come out as against a robber? Daily I was with you in the Temple and you did not lay hands on me. But this is your hour, and the power of darkness. And they all forsook me and fled. They bound me and led me to the high priest, and the false witnesses did not agree, and at last he asked me, Are you the Messiah, the Son of the Blessed? I am, I said, and you will see the Son of Man seated at the right hand of Power. They spat on me, and blindfolded me, and struck me, saying, Prophesy. And out in the courtyard, by the fire, a cock crowed the second time, and I heard it, and turning I looked at Peter. He went out and wept bitterly. In the morning they delivered me to Pilate. Are you the King of the Jews? he asked. My kingdom is not of this world, I told him; for this I was born, and for this I have come into the world, to bear witness to the truth. Everyone who is of the truth hears my voice. Pilate said, What is truth? &mdash; and did not stay for an answer.</p>
+  </section>
+
+  <div class="pagehead">PAGE TWELVE</div>
+  <section class="page">
+    <p>He gave the crowd their choice, and they chose Barabbas, and Pilate washed his hands before them and delivered me to be scourged and crucified. The soldiers plaited a crown of thorns and put it on my head, and a purple cloak, and a reed in my hand, and knelt in mockery: Hail, King of the Jews. Then they led me out carrying the crossbeam, and when I could no longer carry it they compelled a passerby coming in from the country, Simon of Cyrene, the father of Alexander and Rufus, to carry it behind me. A great multitude followed, and women bewailing me, and I turned and said, Daughters of Jerusalem, do not weep for me; weep for yourselves and for your children. For if they do this when the wood is green, what will happen when it is dry?</p>
+    <p>Golgotha, the place of a skull. They offered me wine mingled with myrrh, and I would not take it. It was the third hour when they crucified me, and they divided my garments, casting lots. I will not set down the nails. I will set down what I said, because what a man says there is the truest thing about him. Father, forgive them, for they know not what they do. The inscription over my head read The King of the Jews, in three tongues. Those who passed by derided me, wagging their heads: He saved others; he cannot save himself. Let him come down from the cross, and we will believe. One of the two crucified with me railed, but the other said, Jesus, remember me when you come into your kingdom, and I said to him, Truly I tell you, today you will be with me in Paradise. My mother stood near, with the disciple whom I loved, and I said, Woman, behold your son; and to him, Behold your mother. Even there the household had to be set in order; I was a carpenter&rsquo;s son to the end.</p>
+    <p>At the sixth hour darkness came over the whole land until the ninth hour. And at the ninth hour I cried with a loud voice, Eloi, Eloi, lema sabachthani &mdash; my God, my God, why have you forsaken me &mdash; the psalm every child of Israel knows, prayed from the far end of it, from the floor of it. Someone ran and filled a sponge with sour wine. I said, I thirst. Then I said, It is finished &mdash; the word a workman says over a thing completed, a roof closed, a yoke smoothed and hung. And I said, Father, into your hands I commit my spirit, and bowed my head, and breathed my last. The centurion standing facing me said, Truly this man was the Son of God. The women were watching from afar, Mary Magdalene, and Mary the mother of James, and Salome, the ones who had followed and served from Galilee. Joseph of Arimathea begged my body from Pilate, and with Nicodemus, who had first come to me by night, wrapped it in linen with myrrh and aloes and laid it in a new tomb hewn in the rock, in a garden, and rolled a stone against the door, for the sabbath was beginning.</p>
+    <p>Of the sabbath I will say nothing. It kept itself.</p>
+    <p>And then it was the first day of the week, very early, while it was still dark, and there was a garden again, as there had been at the beginning of things, and the stone was rolled away. Mary of Magdala stood outside the tomb weeping, and supposing me the gardener she said, Sir, if you have carried him away, tell me where you have laid him. I said, Mary. Just her name. That was all it took; it is usually all it takes. Rabbouni, she cried. Go to my brothers, I told her, and say to them, I ascend to my Father and your Father. That evening I stood among them behind their shut doors and said, Peace be with you, and showed them my hands and my side. Thomas, eight days later, was given the wounds to touch: do not be faithless, but believing. And afterward, by the Sea of Tiberias, they had fished all night and caught nothing, and at daybreak I stood on the beach and called, Children, have you any fish? Cast the net on the right side. And the net filled, and Peter threw himself into the sea, and when they came ashore there was a charcoal fire, and fish laid on it, and bread. Come and have breakfast, I said. None of them dared ask, Who are you? They knew. Three times I asked Peter, Simon, son of John, do you love me, once for each crowing denial, and three times he said, Lord, you know that I love you, and I said, Feed my lambs. Tend my sheep. Feed my sheep. Follow me.</p>
+    <p>The lake was quiet that morning. The smoke went up from the little fire, and the bread was broken and passed from hand to hand, and the boats rocked at the water&rsquo;s edge as they had on the first day I walked there. I had told them long before: Come to me, all who labor and are heavy laden, and I will give you rest. Take my yoke upon you and learn from me, for I am gentle and lowly in heart. My yoke is easy and my burden is light. I made yokes in Nazareth, with my father, and I knew the wood, and I knew the necks they were made for. It was finished, and it was good, and we sat together on the shore and ate.</p>
+  </section>
+
+  <div class="colophon">
+    <p class="kevin">I am the prompt engineer Kevin who created this book, find what resonates and leave what does not, god bless you. Isaiah 53</p>
+    <p class="note">This text was generated by a constrained language model and edited only for fidelity to that model&rsquo;s output. It is offered freely, to anyone, without charge. The handle of the door was on the inside; the owner was simply waiting for a knock.</p>
+  </div>
+</main>
+
+</body>
+</html>
